@@ -108,9 +108,9 @@ export default function AboutSection() {
     <section
       ref={sectionRef}
       style={{ perspective: "1000px" }}
-      className="relative z-10 w-full border-t border-umber/50 px-5 py-20 text-alabaster sm:px-8 sm:py-28"
+      className="relative z-10 w-full border-t border-umber/50 px-5 py-14 text-alabaster sm:px-8 sm:py-28"
     >
-      <div className="grid grid-cols-1 items-start gap-14 lg:grid-cols-12 lg:gap-12">
+      <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
         {/* Left: Display header + hairline spec table */}
         <div className="lg:col-span-7">
           <div className="about-trigger mb-10">
@@ -160,7 +160,7 @@ export default function AboutSection() {
 
         {/* Right: Glassmorphic overview card */}
         <div
-          className="about-trigger about-card relative border border-taupe/30 border-t-2 border-t-burgundy bg-obsidian/75 p-7 opacity-0 backdrop-blur-md sm:p-8 lg:col-span-5"
+          className="about-trigger about-card relative border border-taupe/30 border-t-2 border-t-burgundy bg-obsidian/75 p-5 opacity-0 backdrop-blur-md sm:p-8 lg:col-span-5"
           style={{ transform: "translate3d(0, 22px, 0) rotateX(6deg)" }}
         >
           <span

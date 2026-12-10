@@ -133,7 +133,7 @@ export default function ExperienceSection() {
   }, []);
 
   const handleCardMove = (e: React.PointerEvent<HTMLAnchorElement>) => {
-    if (!tiltRef.current) return;
+    if (e.pointerType !== "mouse" || !tiltRef.current) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const rect = e.currentTarget.getBoundingClientRect();
     const nx = (e.clientX - rect.left) / rect.width - 0.5;
@@ -165,11 +165,10 @@ export default function ExperienceSection() {
           <h2
             key={line}
             aria-label={line}
-            className={`py-[0.28em] font-[family-name:var(--font-display)] text-[clamp(2.4rem,9.6vw,10.2rem)] leading-[1.0] tracking-[-0.02em] text-alabaster ${
-              idx > 0 ? "-mt-[0.16em]" : ""
-            }`}
+            className={`py-[0.28em] font-[family-name:var(--font-display)] text-[clamp(2.4rem,12.2vw,10.2rem)] leading-[1.0] tracking-[-0.02em] text-alabaster sm:text-[clamp(2.4rem,9.6vw,10.2rem)] ${idx > 0 ? "-mt-[0.16em]" : ""
+              }`}
           >
-            <span className="inline-flex origin-left scale-x-[1.12] scale-y-[1.52]">
+            <span className="inline-flex origin-left scale-y-[1.52] sm:scale-x-[1.12]">
               <MaskedText
                 text={line}
                 charClass="exp-char"
@@ -183,9 +182,9 @@ export default function ExperienceSection() {
       </div>
 
       {/* Bottom split: floating 3D glass-bezel CRT card + right-aligned outlined lines */}
-      <div className="relative z-10 mt-6 grid grid-cols-1 items-center gap-10 lg:mt-2 lg:grid-cols-12 lg:gap-10">
-        <div className="flex justify-center lg:pointer-events-none lg:absolute lg:-top-16 lg:left-[38%] lg:z-40 lg:-translate-x-1/2">
-          <div ref={floatRef} className="w-full max-w-[540px] lg:w-[37vw]">
+      <div className="relative z-10 mt-0 grid grid-cols-1 items-center gap-0 lg:mt-2 lg:grid-cols-12 lg:gap-10">
+        <div className="relative z-20 -mt-4 -mb-5 flex justify-start pl-1 sm:justify-center sm:pl-0 lg:pointer-events-none lg:absolute lg:-top-16 lg:left-[38%] lg:z-40 lg:my-0 lg:-translate-x-1/2">
+          <div ref={floatRef} className="w-[56%] max-w-[220px] sm:w-full sm:max-w-[540px] lg:w-[37vw]">
             <a
               href={SITE.githubUrl}
               target="_blank"
@@ -229,26 +228,21 @@ export default function ExperienceSection() {
 
                 <div className="mt-1.5 flex items-center justify-between px-2 py-1 font-mono text-[10px] tracking-[0.2em] text-taupe">
                   <span>GITHUB · {SITE.handle.toUpperCase()}</span>
-                  <span className="inline-flex items-center gap-1.5 text-alabaster/80">
-                    <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-burgundy ring-1 ring-taupe/50" />
-                    OPEN
-                  </span>
                 </div>
               </div>
             </a>
           </div>
         </div>
 
-        <div className="exp-trigger flex flex-col pt-2 lg:col-span-12 lg:items-end lg:pt-4 lg:text-right">
+        <div className="exp-trigger flex flex-col items-end pt-2 text-right lg:col-span-12 lg:pt-4">
           {EXPERIENCE_COPY.outlinedLines.map((line, idx) => (
             <p
               key={line}
               aria-label={line}
-              className={`py-[0.28em] font-[family-name:var(--font-display)] text-[clamp(2.4rem,9.6vw,10.2rem)] leading-[1.0] tracking-[-0.02em] ${
-                idx > 0 ? "-mt-[0.16em]" : ""
-              }`}
+              className={`py-[0.28em] font-[family-name:var(--font-display)] text-[clamp(2.6rem,13.6vw,10.2rem)] leading-[1.0] tracking-[-0.02em] sm:text-[clamp(2.4rem,9.6vw,10.2rem)] ${idx > 0 ? "-mt-[0.16em]" : ""
+                }`}
             >
-              <span className="inline-flex origin-right scale-x-[1.24] scale-y-[1.52]">
+              <span className="inline-flex origin-right scale-y-[1.52] [-webkit-text-stroke:1.25px_var(--palette-taupe)] sm:scale-x-[1.24] sm:[-webkit-text-stroke:2px_var(--palette-taupe)]">
                 <MaskedText
                   text={line}
                   charClass="exp-l2-char"
@@ -257,7 +251,6 @@ export default function ExperienceSection() {
                   charStyle={{
                     transform: "translate3d(110%, 0, 0)",
                     color: "transparent",
-                    WebkitTextStroke: "2px var(--palette-taupe)",
                     paintOrder: "stroke fill",
                   }}
                 />
@@ -267,7 +260,7 @@ export default function ExperienceSection() {
 
           <div className="mt-5 overflow-hidden sm:mt-7">
             <p
-              className="exp-slot font-mono text-lg tracking-[0.2em] text-alabaster opacity-0 sm:text-2xl"
+              className="exp-slot font-mono text-sm tracking-[0.16em] text-alabaster opacity-0 sm:text-2xl sm:tracking-[0.2em]"
               style={{ transform: "translate3d(0, 105%, 0)" }}
             >
               [AND SOMETIMES OUT LOUD]
