@@ -245,7 +245,7 @@ export default function ContactSection() {
             >
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 origin-left scale-x-0 bg-burgundy transition-transform duration-300 ease-[cubic-bezier(0.77,0,0.175,1)] group-hover:scale-x-100"
+                className="pointer-events-none absolute inset-0 origin-left scale-x-0 bg-burgundy transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100"
               />
               <span className="relative z-10">READ BLOG</span>
             </a>
@@ -264,7 +264,7 @@ export default function ContactSection() {
           >
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 origin-left scale-x-0 bg-burgundy transition-transform duration-300 ease-[cubic-bezier(0.77,0,0.175,1)] group-hover:scale-x-100"
+              className="pointer-events-none absolute inset-0 origin-left scale-x-0 bg-burgundy transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100"
             />
             <span className="relative z-10 text-taupe transition-colors group-hover:text-alabaster/80">
               [START A PROJECT]
@@ -280,7 +280,7 @@ export default function ContactSection() {
           >
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 origin-left scale-x-0 bg-burgundy transition-transform duration-300 ease-[cubic-bezier(0.77,0,0.175,1)] group-hover:scale-x-100"
+              className="pointer-events-none absolute inset-0 origin-left scale-x-0 bg-burgundy transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100"
             />
             <span className="relative z-10 inline-grid overflow-hidden">
               <span
