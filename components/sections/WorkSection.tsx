@@ -46,8 +46,9 @@ export default function WorkSection() {
       const p2 = Math.min(Math.max((progress - 0.35) / 0.5, 0), 1);
 
       const shift = p1 * 34;
+      const scaleY = window.innerWidth < 640 ? 2.05 : 1.68;
       if (topHalfRef.current) {
-        topHalfRef.current.style.transform = `translate3d(0, -${shift}px, 0) scale(1.08, 1.68)`;
+        topHalfRef.current.style.transform = `translate3d(0, -${shift}px, 0) scale(1.08, ${scaleY})`;
       }
       if (devIconRef.current) {
         const rotY = progress * 360;
@@ -55,7 +56,7 @@ export default function WorkSection() {
         devIconRef.current.style.transform = `translate3d(0, -${shift}px, 0) rotateY(${rotY}deg) rotateX(${rotX}deg)`;
       }
       if (bottomHalfRef.current) {
-        bottomHalfRef.current.style.transform = `translate3d(0, ${shift}px, 0) scale(1.08, 1.68)`;
+        bottomHalfRef.current.style.transform = `translate3d(0, ${shift}px, 0) scale(1.08, ${scaleY})`;
       }
       if (subRef.current) {
         subRef.current.style.opacity = String(Math.min(p1 * 1.5, 1));
@@ -173,7 +174,7 @@ export default function WorkSection() {
           ref={headerRef}
           className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center px-5 sm:px-8"
         >
-          <div className="relative flex w-full max-w-6xl items-center justify-center whitespace-nowrap font-[family-name:var(--font-display)] text-[clamp(2.35rem,11.8vw,13.5rem)] leading-[1.05] tracking-[-0.02em] text-alabaster sm:text-[clamp(3.3rem,14.2vw,13.5rem)]">
+          <div className="relative flex w-full max-w-6xl items-center justify-center whitespace-nowrap font-[family-name:var(--font-display)] text-[clamp(3.1rem,14.8vw,13.5rem)] leading-[1.05] tracking-[-0.02em] text-alabaster sm:text-[clamp(3.3rem,14.2vw,13.5rem)]">
             <div
               ref={topHalfRef}
               className="w-full origin-center text-center will-change-transform"
