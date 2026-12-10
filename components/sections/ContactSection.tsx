@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { animate, stagger } from "animejs";
+import { animate, cubicBezier, stagger } from "animejs";
 import { BlogIcon, GitHubIcon, LinkedInIcon } from "@/components/ui/Icons";
 import { MaskedText } from "@/components/ui/MaskedText";
 import {
@@ -57,6 +57,9 @@ export default function ContactSection() {
       node.querySelectorAll<HTMLElement>(".contact-line").forEach((l) => {
         l.style.clipPath = "inset(0 100% 0 0)";
       });
+      node.querySelectorAll<HTMLElement>(".contact-fill").forEach((f) => {
+        f.style.transform = "scaleX(0)";
+      });
       node.querySelectorAll<HTMLElement>(".contact-slot").forEach((s) => {
         s.style.transform = `translate3d(0, ${edge * 105}%, 0)`;
         s.style.opacity = "0";
@@ -94,6 +97,18 @@ export default function ContactSection() {
         );
       }
 
+      const fills = node.querySelectorAll<HTMLElement>(".contact-fill");
+      if (fills.length) {
+        group.push(
+          animate(fills, {
+            scaleX: entering ? [0, 1] : [1, 0],
+            delay: entering ? 350 : 0,
+            duration: entering ? 500 : 400,
+            ease: cubicBezier(0.22, 1, 0.36, 1),
+          })
+        );
+      }
+
       const slots = node.querySelectorAll<HTMLElement>(".contact-slot");
       if (slots.length) {
         group.push(
@@ -122,6 +137,9 @@ export default function ContactSection() {
         node.querySelectorAll<HTMLElement>(".contact-line").forEach((l) => {
           l.style.clipPath = "inset(0 0% 0 0)";
         });
+        node.querySelectorAll<HTMLElement>(".contact-fill").forEach((f) => {
+          f.style.transform = "scaleX(1)";
+        });
       },
     });
 
@@ -144,7 +162,7 @@ export default function ContactSection() {
   return (
     <footer
       ref={sectionRef}
-      className="relative z-10 flex min-h-[calc(100vh-20px)] w-full flex-col justify-between border-t border-umber/50 px-5 pt-6 pb-8 text-alabaster select-none sm:min-h-[calc(100vh-28px)] sm:px-8"
+      className="relative z-10 flex min-h-[calc(100dvh-20px)] w-full flex-col justify-between border-t border-umber/50 px-5 pt-6 pb-8 text-alabaster select-none sm:min-h-[calc(100dvh-28px)] sm:px-8"
     >
       {/* Subtle burgundy ambient depth glow */}
       <div
@@ -162,18 +180,18 @@ export default function ContactSection() {
       </div>
 
       {/* Main 3-column editorial grid */}
-      <div className="my-auto grid grid-cols-1 items-start gap-12 py-12 lg:grid-cols-12 lg:gap-8">
+      <div className="my-auto grid grid-cols-2 items-start gap-x-4 gap-y-8 py-6 lg:grid-cols-12 lg:gap-8 lg:py-12">
         {/* Left: Giant stacked headline + tagline */}
-        <div className="contact-trigger lg:col-span-6">
+        <div className="contact-trigger col-span-2 lg:col-span-6">
           {HEADLINE_LINES.map((line, idx) => (
             <h2
               key={line}
               aria-label={line}
-              className={`font-[family-name:var(--font-display)] text-[clamp(4.2rem,10.8vw,8.6rem)] leading-[1.04] tracking-[-0.02em] text-alabaster ${
-                idx > 0 ? "mt-5 sm:mt-7" : ""
+              className={`font-[family-name:var(--font-display)] text-[clamp(3.6rem,17.2vw,8.6rem)] leading-[1.04] tracking-[-0.02em] text-alabaster sm:text-[clamp(4.2rem,10.8vw,8.6rem)] ${
+                idx > 0 ? "mt-6 sm:mt-7" : ""
               }`}
             >
-              <span className="inline-flex origin-left scale-x-[1.06] scale-y-[1.32]">
+              <span className="inline-flex origin-left scale-y-[1.48] sm:scale-x-[1.06] sm:scale-y-[1.32]">
                 <MaskedText
                   text={line}
                   charClass="contact-char"
@@ -184,7 +202,7 @@ export default function ContactSection() {
             </h2>
           ))}
 
-          <div className="mt-10 overflow-hidden">
+          <div className="mt-8 overflow-hidden sm:mt-10">
             <p
               className="contact-slot font-mono text-sm tracking-[0.22em] text-taupe opacity-0 sm:text-base"
               style={{ transform: "translate3d(0, 105%, 0)" }}
@@ -195,7 +213,7 @@ export default function ContactSection() {
         </div>
 
         {/* Middle: ELSEWHERE links */}
-        <div className="contact-trigger flex flex-col gap-3 font-mono text-sm tracking-[0.2em] sm:text-base lg:col-span-3 lg:pt-2">
+        <div className="contact-trigger col-span-1 flex flex-col gap-3 font-mono text-sm tracking-[0.2em] sm:text-base lg:col-span-3 lg:pt-2">
           <div className="overflow-hidden">
             <span
               className="contact-slot block text-taupe/70 opacity-0"
@@ -212,7 +230,7 @@ export default function ContactSection() {
                   target="_blank"
                   rel="noopener noreferrer"
                   data-cursor-label="VISIT"
-                  className="contact-slot inline-flex items-center gap-2 text-alabaster/90 opacity-0 transition-colors hover:text-taupe"
+                  className="contact-slot inline-flex items-center gap-2 py-1 text-alabaster/90 opacity-0 transition-colors hover:text-taupe sm:py-0"
                   style={{ transform: "translate3d(0, 105%, 0)" }}
                 >
                   {item.icon}
@@ -225,7 +243,7 @@ export default function ContactSection() {
         </div>
 
         {/* Right: STILL CURIOUS? -> READ BLOG */}
-        <div className="contact-trigger flex flex-col items-start gap-3 font-mono text-xs tracking-[0.2em] lg:col-span-3 lg:justify-self-end lg:pt-2">
+        <div className="contact-trigger col-span-1 flex flex-col items-end justify-self-end gap-3 text-right font-mono text-xs tracking-[0.2em] lg:col-span-3 lg:items-start lg:pt-2 lg:text-left">
           <div className="overflow-hidden">
             <span
               className="contact-slot block text-taupe/70 opacity-0"
@@ -240,7 +258,7 @@ export default function ContactSection() {
               target="_blank"
               rel="noopener noreferrer"
               data-cursor-label="VISIT"
-              className="contact-line group relative inline-block overflow-hidden border border-taupe/55 px-9 py-6 text-sm font-medium text-alabaster transition-colors hover:border-alabaster sm:text-base"
+              className="contact-line group relative inline-block overflow-hidden border border-taupe/55 px-5 py-4 text-xs font-medium text-alabaster transition-colors hover:border-alabaster sm:px-9 sm:py-6 sm:text-base"
               style={{ clipPath: "inset(0 100% 0 0)" }}
             >
               <span
@@ -255,27 +273,28 @@ export default function ContactSection() {
 
       <div>
         {/* [START A PROJECT] + email + COPY bar */}
-        <div className="contact-trigger flex flex-col gap-3 sm:flex-row">
+        <div className="contact-trigger flex flex-row gap-2 sm:gap-3">
           <a
             href={`mailto:${SITE.email}`}
             data-cursor-label="MAIL"
-            className="contact-line group relative flex flex-1 flex-wrap items-center justify-between gap-4 overflow-hidden border border-taupe/45 px-6 py-7 font-mono text-sm font-medium tracking-[0.2em] transition-colors hover:border-alabaster sm:px-8 sm:text-base"
+            className="contact-line group relative flex min-w-0 flex-1 flex-col items-start justify-center gap-1 overflow-hidden border border-taupe/45 px-4 py-4 font-mono text-[11px] font-medium tracking-[0.14em] transition-colors hover:border-alabaster sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-8 sm:py-7 sm:text-base sm:tracking-[0.2em]"
             style={{ clipPath: "inset(0 100% 0 0)" }}
           >
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 origin-left scale-x-0 bg-burgundy transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100"
+              className="contact-fill pointer-events-none absolute inset-0 origin-left bg-burgundy"
+              style={{ transform: "scaleX(0)" }}
             />
             <span className="relative z-10 text-alabaster/85 transition-colors group-hover:text-alabaster">
               [START A PROJECT]
             </span>
-            <span className="relative z-10 text-alabaster uppercase">{SITE.email} ↗</span>
+            <span className="relative z-10 max-w-full truncate text-alabaster uppercase">{SITE.email} ↗</span>
           </a>
 
           <button
             type="button"
             onClick={handleCopy}
-            className="contact-line group relative shrink-0 cursor-pointer overflow-hidden border border-taupe/45 px-10 py-7 font-mono text-sm font-medium tracking-[0.2em] text-alabaster transition-colors hover:border-alabaster sm:px-14 sm:text-base"
+            className="contact-line group relative shrink-0 cursor-pointer overflow-hidden border border-taupe/45 px-5 py-4 font-mono text-[11px] font-medium tracking-[0.2em] text-alabaster transition-colors hover:border-alabaster sm:px-14 sm:py-7 sm:text-base"
             style={{ clipPath: "inset(0 100% 0 0)" }}
           >
             <span
@@ -308,7 +327,7 @@ export default function ContactSection() {
           <button
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="cursor-pointer text-alabaster/80 transition-colors hover:text-alabaster"
+            className="cursor-pointer py-2 -my-2 text-alabaster/80 transition-colors hover:text-alabaster sm:py-0 sm:my-0"
           >
             BACK TO TOP ↑
           </button>
