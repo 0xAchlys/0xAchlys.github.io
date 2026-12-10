@@ -55,9 +55,10 @@ export default function CustomCursor() {
         if (speed > 0.5 && !interactiveRef.current) {
           angle = Math.atan2(dy, dx) * (180 / Math.PI);
         }
+        const rot = interactiveRef.current ? 0 : angle;
         const sx = 1 + stretch;
         const sy = 1 - stretch * 0.45;
-        ringRef.current.style.transform = `translate3d(${current.current.x}px, ${current.current.y}px, 0) translate(-50%, -50%) rotate(${angle}deg) scale(${sx}, ${sy})`;
+        ringRef.current.style.transform = `translate3d(${current.current.x}px, ${current.current.y}px, 0) translate(-50%, -50%) rotate(${rot}deg) scale(${sx}, ${sy})`;
       }
 
       rafId = requestAnimationFrame(tick);
