@@ -3,8 +3,8 @@ export const SITE = {
   brand: "r41n",
   email: "0xraiven@proton.me",
   githubUrl: "https://github.com/0xAchlys",
-  linkedinUrl: "https://linkedin.com/in/0xraiven",
-  blogUrl: "https://0xraiven.github.io",
+  linkedinUrl: "https://linkedin.com/in/0xAchlys",
+  blogUrl: "https://0xAchlys.github.io/Arcana",
 } as const;
 
 export const SPEC_ROWS = [
