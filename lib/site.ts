@@ -1,8 +1,8 @@
 export const SITE = {
-  handle: "0xRaiven",
+  handle: "0xAchlys",
   brand: "r41n",
   email: "0xraiven@proton.me",
-  githubUrl: "https://github.com/0xRaiven",
+  githubUrl: "https://github.com/0xAchlys",
   linkedinUrl: "https://linkedin.com/in/0xraiven",
   blogUrl: "https://0xraiven.github.io",
 } as const;
