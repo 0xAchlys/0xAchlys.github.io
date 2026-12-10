@@ -142,7 +142,7 @@ export default function Hero() {
     <section
       id="hero"
       ref={rootRef}
-      className="relative -mt-14 flex min-h-screen w-full flex-col justify-between overflow-hidden p-5 text-alabaster select-none sm:-mt-16 sm:p-8"
+      className="relative -mt-14 flex min-h-dvh w-full flex-col justify-between overflow-hidden p-5 text-alabaster select-none sm:-mt-16 sm:p-8"
     >
       {/* Original-color photo with light dim + lower scrim for text legibility */}
       <div
@@ -164,22 +164,23 @@ export default function Hero() {
             className="object-cover object-[50%_10%] brightness-[0.50]"
           />
         </div>
-        <div className="absolute inset-x-0 bottom-0 h-[56%] bg-gradient-to-t from-obsidian via-obsidian/70 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-[62%] bg-gradient-to-t from-obsidian via-obsidian/70 to-transparent sm:h-[56%]" />
       </div>
 
       <div />
 
-      {/* Bottom-anchored two-line giant display (keeps upper subject clear) */}
+      {/* Bottom-anchored display block (2+2 left-aligned stack on mobile, 2 single lines on desktop) */}
       <div className="relative z-10 mt-auto flex w-full flex-col pb-4 sm:pb-8">
         <h1
           aria-label={LINE_1}
-          className="overflow-hidden py-[0.14em] font-[family-name:var(--font-display)] text-[clamp(2rem,12.6vw,22rem)] leading-[1.02] tracking-[-0.02em] text-alabaster"
+          className="overflow-hidden py-[0.24em] font-[family-name:var(--font-display)] text-[clamp(2.75rem,15.5vw,4.5rem)] leading-[0.95] tracking-[-0.02em] text-alabaster sm:py-[0.14em] sm:text-[clamp(2rem,12.6vw,22rem)] sm:leading-[1.02]"
         >
-          <span className="inline-flex origin-left scale-y-[1.28] whitespace-nowrap">
+          <span className="inline-flex flex-wrap origin-left scale-y-[1.18] sm:flex-nowrap sm:scale-y-[1.28] sm:whitespace-nowrap">
             <MaskedText
               text={LINE_1}
               charClass="hero-l1-char"
               maskClass="-mx-[0.04em] -my-[0.06em] inline-block overflow-hidden px-[0.04em] py-[0.06em]"
+              spaceClass="basis-full h-0 sm:basis-auto sm:h-auto sm:w-[0.22em]"
               charStyle={{ transform: "translate3d(0, 110%, 0)" }}
             />
           </span>
@@ -187,24 +188,24 @@ export default function Hero() {
 
         <p
           aria-label={LINE_2}
-          className="-mt-2 overflow-hidden py-[0.14em] font-[family-name:var(--font-display)] text-[clamp(1.4rem,8.6vw,15rem)] leading-[1.02] tracking-[0.015em] sm:-mt-3"
+          className="mt-2 overflow-hidden py-[0.24em] font-[family-name:var(--font-display)] text-[clamp(1.95rem,10.8vw,3.25rem)] leading-[0.98] tracking-[0.015em] sm:-mt-3 sm:py-[0.14em] sm:text-[clamp(1.4rem,8.6vw,15rem)] sm:leading-[1.02]"
         >
-          <span className="inline-flex origin-left scale-y-[1.28] whitespace-nowrap">
+          <span className="inline-flex flex-wrap origin-left scale-y-[1.18] [-webkit-text-stroke:1.25px_var(--palette-taupe)] sm:flex-nowrap sm:scale-y-[1.28] sm:whitespace-nowrap sm:[-webkit-text-stroke:2px_var(--palette-taupe)]">
             <MaskedText
               text={LINE_2}
               charClass="hero-l2-char"
               maskClass="-mx-[0.04em] -my-[0.06em] inline-block overflow-hidden px-[0.04em] py-[0.06em]"
+              spaceClass="basis-full h-0 sm:basis-auto sm:h-auto sm:w-[0.22em]"
               charStyle={{
                 transform: "translate3d(110%, 0, 0)",
                 color: "transparent",
-                WebkitTextStroke: "2px var(--palette-taupe)",
                 paintOrder: "stroke fill",
               }}
             />
           </span>
         </p>
 
-        <div className="hero-meta mt-5 flex justify-end pr-8 font-mono text-lg tracking-[0.2em] text-alabaster opacity-0 sm:mt-7 sm:pr-20 sm:text-2xl">
+        <div className="hero-meta mt-20 flex justify-end font-mono text-sm tracking-[0.18em] text-alabaster opacity-0 sm:mt-7 sm:pr-20 sm:text-2xl sm:tracking-[0.2em]">
           <span>[FULL-TIME THINKER]</span>
         </div>
       </div>
