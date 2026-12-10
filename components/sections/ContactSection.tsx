@@ -158,7 +158,7 @@ export default function ContactSection() {
           AVAILABLE FOR WORK
         </span>
         <span>INDIA / {time}</span>
-        <span className="hidden sm:inline">0xRAIVEN</span>
+        <span className="hidden sm:inline">{SITE.handle.toUpperCase()}</span>
       </div>
 
       {/* Main 3-column editorial grid */}

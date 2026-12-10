@@ -228,7 +228,7 @@ export default function ExperienceSection() {
                 </div>
 
                 <div className="mt-1.5 flex items-center justify-between px-2 py-1 font-mono text-[10px] tracking-[0.2em] text-taupe">
-                  <span>GITHUB · 0xRAIVEN</span>
+                  <span>GITHUB · {SITE.handle.toUpperCase()}</span>
                   <span className="inline-flex items-center gap-1.5 text-alabaster/80">
                     <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-burgundy ring-1 ring-taupe/50" />
                     OPEN
