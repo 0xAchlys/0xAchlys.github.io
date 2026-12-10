@@ -194,13 +194,13 @@ export default function WorkCard({ list }: { list: RepoItem[] }) {
           ref={titleRef}
           aria-label={current.name}
           style={{ transform: "translateZ(56px)", transformStyle: "preserve-3d" }}
-          className="relative z-20 mb-3 whitespace-nowrap font-[family-name:var(--font-display)] text-2xl tracking-[-0.01em] text-alabaster uppercase [text-shadow:0_18px_32px_rgba(0,0,0,0.95)] sm:absolute sm:top-10 sm:-left-14 sm:mb-0 sm:text-5xl md:text-6xl"
+          className="relative z-20 mb-3 whitespace-nowrap font-[family-name:var(--font-display)] text-3xl tracking-[-0.03em] text-alabaster uppercase sm:absolute sm:top-10 sm:-left-14 sm:mb-0 sm:text-6xl md:text-7xl"
         >
           {previous && (
             <span
               key={`tout-${previous.id}-${current.id}`}
               aria-hidden="true"
-              className="pointer-events-none absolute top-0 left-0 whitespace-nowrap"
+              className="pointer-events-none absolute top-0 left-0 origin-left scale-x-[0.94] scale-y-[1.32] whitespace-nowrap"
             >
               <MaskedText
                 text={previous.name}
@@ -209,7 +209,10 @@ export default function WorkCard({ list }: { list: RepoItem[] }) {
               />
             </span>
           )}
-          <span key={`tin-${current.id}`} className="relative block whitespace-nowrap">
+          <span
+            key={`tin-${current.id}`}
+            className="relative block origin-left scale-x-[0.94] scale-y-[1.32] whitespace-nowrap"
+          >
             <MaskedText
               text={current.name}
               charClass="work-title-in"
