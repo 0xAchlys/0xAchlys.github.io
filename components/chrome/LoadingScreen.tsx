@@ -419,7 +419,7 @@ export default function LoadingScreen() {
             [ CLICK TO ENTER ]
           </button>
         ) : (
-          <div aria-hidden="true" className="h-[1px] w-16 overflow-hidden bg-umber/50">
+          <div aria-hidden="true" className="h-[2px] w-40 overflow-hidden bg-umber/50 sm:w-52">
             <div ref={barRef} className="h-full bg-alabaster" style={{ width: "0%" }} />
           </div>
         )}
