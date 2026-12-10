@@ -70,7 +70,7 @@ export default function WorkSection() {
       }
       if (stageRef.current) {
         const e = 1 - Math.pow(1 - p2, 2);
-        const radius = 820;
+        const radius = window.innerWidth < 640 ? 1200 : 820;
         const deg = (1 - e) * 34;
         stageRef.current.style.transform = `translate3d(0, 0, ${-radius}px) rotateX(${-deg}deg) translate3d(0, 0, ${radius}px)`;
       }
@@ -160,7 +160,7 @@ export default function WorkSection() {
     >
       <div
         style={{ perspective: "1200px" }}
-        className="sticky top-0 flex h-screen w-full items-center justify-center overflow-hidden px-5 sm:px-8"
+        className="sticky top-0 flex h-dvh w-full items-center justify-center overflow-hidden px-5 sm:px-8"
       >
         {/* Subtle burgundy ambient depth glow */}
         <div
@@ -173,7 +173,7 @@ export default function WorkSection() {
           ref={headerRef}
           className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center px-5 sm:px-8"
         >
-          <div className="relative flex w-full max-w-6xl items-center justify-center whitespace-nowrap font-[family-name:var(--font-display)] text-[clamp(3.3rem,14.2vw,13.5rem)] leading-[1.05] tracking-[-0.02em] text-alabaster">
+          <div className="relative flex w-full max-w-6xl items-center justify-center whitespace-nowrap font-[family-name:var(--font-display)] text-[clamp(2.35rem,11.8vw,13.5rem)] leading-[1.05] tracking-[-0.02em] text-alabaster sm:text-[clamp(3.3rem,14.2vw,13.5rem)]">
             <div
               ref={topHalfRef}
               className="w-full origin-center text-center will-change-transform"

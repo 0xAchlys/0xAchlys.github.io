@@ -38,8 +38,8 @@ function ReelSlot({
 
 function RepoMeta({ repo }: { repo: RepoItem }) {
   return (
-    <div className="flex flex-wrap items-center gap-3 font-mono text-xs tracking-[0.18em] text-taupe">
-      <span>
+    <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] tracking-[0.14em] text-taupe sm:gap-3 sm:text-xs sm:tracking-[0.18em]">
+      <span className="break-all">
         github.com/{SITE.handle}/{repo.name}
       </span>
       {repo.language && (
@@ -53,7 +53,7 @@ function RepoMeta({ repo }: { repo: RepoItem }) {
 
 function RepoStats({ repo }: { repo: RepoItem }) {
   return (
-    <div className="flex items-center gap-6 font-mono text-xs tracking-[0.18em] text-taupe">
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono text-[11px] tracking-[0.14em] text-taupe sm:gap-6 sm:text-xs sm:tracking-[0.18em]">
       <span>★ {repo.stargazers_count} STARS</span>
       <span>⑂ {repo.forks_count} FORKS</span>
       <span className="ml-auto">
@@ -193,8 +193,8 @@ export default function WorkCard({ list }: { list: RepoItem[] }) {
         <h3
           ref={titleRef}
           aria-label={current.name}
-          style={{ transform: "translateZ(56px)", transformStyle: "preserve-3d" }}
-          className="relative z-20 mb-3 whitespace-nowrap font-[family-name:var(--font-display)] text-3xl tracking-[-0.03em] text-alabaster uppercase sm:absolute sm:top-10 sm:-left-14 sm:mb-0 sm:text-6xl md:text-7xl"
+          style={{ transformStyle: "preserve-3d" }}
+          className="pointer-events-none absolute -top-4 left-3 z-20 whitespace-nowrap font-[family-name:var(--font-display)] text-[clamp(1.5rem,7.5vw,1.875rem)] tracking-[-0.03em] text-alabaster uppercase sm:top-10 sm:-left-14 sm:text-6xl sm:[transform:translateZ(56px)] md:text-7xl"
         >
           {previous && (
             <span
@@ -224,7 +224,7 @@ export default function WorkCard({ list }: { list: RepoItem[] }) {
         {/* Single Big Card */}
         <div
           ref={cardRef}
-          className="relative flex aspect-[16/9] w-full flex-col justify-end rounded-xl border border-taupe/45 border-t-2 border-t-burgundy bg-obsidian/85 p-6 shadow-[0_32px_90px_rgba(0,0,0,0.9)] backdrop-blur-md sm:p-10"
+          className="relative flex min-h-[260px] w-full flex-col justify-end rounded-xl border border-taupe/45 border-t-2 border-t-burgundy bg-obsidian/85 p-5 pt-12 shadow-[0_32px_90px_rgba(0,0,0,0.9)] backdrop-blur-md sm:aspect-[16/9] sm:min-h-0 sm:p-10 sm:pt-10"
         >
           <div className="absolute top-4 right-5 flex items-center gap-1.5 font-mono text-sm tracking-[0.2em] text-alabaster/80 sm:text-base">
             <ReelSlot
@@ -252,15 +252,13 @@ export default function WorkCard({ list }: { list: RepoItem[] }) {
               prevNode={
                 previous ? (
                   <p className="max-w-2xl font-sans text-base leading-relaxed text-alabaster/90 sm:text-xl">
-                    {previous.description ||
-                      "Open-source security tooling and engineering repository."}
+                    {previous.description || ""}
                   </p>
                 ) : null
               }
               currNode={
                 <p className="max-w-2xl font-sans text-base leading-relaxed text-alabaster/90 sm:text-xl">
-                  {current.description ||
-                    "Open-source security tooling and engineering repository."}
+                  {current.description || " "}
                 </p>
               }
             />
@@ -278,7 +276,7 @@ export default function WorkCard({ list }: { list: RepoItem[] }) {
       </div>
 
       {/* Bottom 5-button sliding window [ ← ] [ prev ] [ current ] [ next ] [ → ] + VISIT REPO */}
-      <div className="mt-5 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+      <div className="mt-5 flex flex-col items-center justify-between gap-4 sm:flex-row">
         <div className="flex items-center gap-2 font-mono text-sm font-medium sm:text-base">
           {list.length > 1 ? (
             (() => {
@@ -351,7 +349,7 @@ export default function WorkCard({ list }: { list: RepoItem[] }) {
           target="_blank"
           rel="noopener noreferrer"
           data-cursor-label="VISIT"
-          className="shrink-0 font-mono text-sm tracking-[0.2em] text-alabaster transition-colors hover:text-taupe"
+          className="inline-flex min-h-11 shrink-0 items-center font-mono text-sm tracking-[0.2em] text-alabaster transition-colors hover:text-taupe"
         >
           VISIT REPO ↗
         </a>
