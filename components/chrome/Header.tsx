@@ -53,7 +53,7 @@ export default function Header() {
         target="_blank"
         rel="noopener noreferrer"
         data-cursor-label="VISIT"
-        className="inline-flex cursor-pointer items-center gap-1.5 text-white mix-blend-difference transition-opacity duration-200 hover:opacity-70"
+        className="inline-flex cursor-pointer items-center gap-1.5 py-2 -my-2 text-white mix-blend-difference transition-opacity duration-200 hover:opacity-70"
       >
         <span>BLOG</span>
         <BlogIcon className="h-3.5 w-3.5" />

@@ -46,7 +46,7 @@ function WelcomeSnapshot({ timeText }: { timeText: string }) {
         <span className="mb-6 font-mono text-xs tracking-widest text-taupe tabular-nums">
           {timeText}
         </span>
-        <div className="relative h-[1.05em] overflow-hidden px-2 origin-center scale-y-[1.4] font-[family-name:var(--font-display)] text-[clamp(4.5rem,15vw,11.5rem)] leading-[1.05]">
+        <div className="relative h-[1.05em] overflow-hidden px-2 origin-center scale-y-[1.85] font-[family-name:var(--font-display)] text-[clamp(3.75rem,18vw,11.5rem)] leading-[1.05] sm:scale-y-[1.4] sm:text-[clamp(3.25rem,15vw,11.5rem)]">
           <div className="flex items-center justify-center tracking-[-0.01em] text-alabaster">
             WELCOME
           </div>
@@ -332,7 +332,7 @@ export default function LoadingScreen() {
         <div
           aria-live="polite"
           aria-label={ready ? "Welcome" : "Loading"}
-          className="relative h-[1.05em] overflow-hidden px-2 origin-center scale-y-[1.4] font-[family-name:var(--font-display)] text-[clamp(4.5rem,15vw,11.5rem)] leading-[1.05]"
+          className="relative h-[1.05em] overflow-hidden px-2 origin-center scale-y-[1.85] font-[family-name:var(--font-display)] text-[clamp(3.75rem,18vw,11.5rem)] leading-[1.05] sm:scale-y-[1.4] sm:text-[clamp(3.25rem,15vw,11.5rem)]"
         >
           {/* WELCOME text in normal flow with per-character slide */}
           <div
