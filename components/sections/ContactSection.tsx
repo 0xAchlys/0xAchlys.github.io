@@ -240,7 +240,7 @@ export default function ContactSection() {
               target="_blank"
               rel="noopener noreferrer"
               data-cursor-label="VISIT"
-              className="contact-line group relative inline-block overflow-hidden border border-taupe/55 px-9 py-6 text-alabaster transition-colors hover:border-alabaster"
+              className="contact-line group relative inline-block overflow-hidden border border-taupe/55 px-9 py-6 text-sm font-medium text-alabaster transition-colors hover:border-alabaster sm:text-base"
               style={{ clipPath: "inset(0 100% 0 0)" }}
             >
               <span
@@ -259,14 +259,14 @@ export default function ContactSection() {
           <a
             href={`mailto:${SITE.email}`}
             data-cursor-label="MAIL"
-            className="contact-line group relative flex flex-1 flex-wrap items-center justify-between gap-4 overflow-hidden border border-taupe/45 px-6 py-7 font-mono text-xs tracking-[0.2em] transition-colors hover:border-alabaster sm:px-8"
+            className="contact-line group relative flex flex-1 flex-wrap items-center justify-between gap-4 overflow-hidden border border-taupe/45 px-6 py-7 font-mono text-sm font-medium tracking-[0.2em] transition-colors hover:border-alabaster sm:px-8 sm:text-base"
             style={{ clipPath: "inset(0 100% 0 0)" }}
           >
             <span
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 origin-left scale-x-0 bg-burgundy transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100"
             />
-            <span className="relative z-10 text-taupe transition-colors group-hover:text-alabaster/80">
+            <span className="relative z-10 text-alabaster/85 transition-colors group-hover:text-alabaster">
               [START A PROJECT]
             </span>
             <span className="relative z-10 text-alabaster uppercase">{SITE.email} ↗</span>
@@ -275,7 +275,7 @@ export default function ContactSection() {
           <button
             type="button"
             onClick={handleCopy}
-            className="contact-line group relative shrink-0 cursor-pointer overflow-hidden border border-taupe/45 px-10 py-7 font-mono text-xs tracking-[0.2em] text-alabaster transition-colors hover:border-alabaster sm:px-14"
+            className="contact-line group relative shrink-0 cursor-pointer overflow-hidden border border-taupe/45 px-10 py-7 font-mono text-sm font-medium tracking-[0.2em] text-alabaster transition-colors hover:border-alabaster sm:px-14 sm:text-base"
             style={{ clipPath: "inset(0 100% 0 0)" }}
           >
             <span
