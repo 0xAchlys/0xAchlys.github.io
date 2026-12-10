@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Anton, Geist, Geist_Mono } from "next/font/google";
 import CustomCursor from "@/components/chrome/CustomCursor";
 import LoadingScreen from "@/components/chrome/LoadingScreen";
@@ -20,6 +20,12 @@ const anton = Anton({
   variable: "--font-display",
   subsets: ["latin"],
 });
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#0A0908",
+};
 
 export const metadata: Metadata = {
   title: "r41n | portfolio",
