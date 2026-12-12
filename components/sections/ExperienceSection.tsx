@@ -113,7 +113,9 @@ export default function ExperienceSection() {
       },
     });
 
-    const onScroll = () => {
+    let rafId = 0;
+    const updateFloat = () => {
+      rafId = 0;
       if (floatRef.current) {
         const rect = el.getBoundingClientRect();
         const centerOffset = rect.top + rect.height / 2 - window.innerHeight / 2;
@@ -121,11 +123,15 @@ export default function ExperienceSection() {
         floatRef.current.style.transform = `translate3d(0, ${y}px, 0)`;
       }
     };
+    const onScroll = () => {
+      if (!rafId) rafId = requestAnimationFrame(updateFloat);
+    };
 
     window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
+    updateFloat();
 
     return () => {
+      cancelAnimationFrame(rafId);
       disconnect();
       window.removeEventListener("scroll", onScroll);
       tracker.stopAll(triggers);
@@ -201,7 +207,7 @@ export default function ExperienceSection() {
             >
               <div
                 ref={tiltRef}
-                className="rounded-sm border border-taupe/60 bg-obsidian/70 p-1.5 shadow-[0_32px_80px_rgba(0,0,0,0.85)] backdrop-blur-md transition-[transform,border-color] duration-200 ease-out group-hover:border-alabaster"
+                className="rounded-sm border border-taupe/60 bg-obsidian/92 p-1.5 shadow-[0_32px_80px_rgba(0,0,0,0.85)] transition-[transform,border-color] duration-200 ease-out group-hover:border-alabaster sm:bg-obsidian/70 sm:backdrop-blur-md"
               >
                 <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[2px] bg-obsidian">
                   <video

@@ -160,7 +160,7 @@ export default function AboutSection() {
 
         {/* Right: Glassmorphic overview card */}
         <div
-          className="about-trigger about-card relative border border-taupe/30 border-t-2 border-t-burgundy bg-obsidian/75 p-5 opacity-0 backdrop-blur-md sm:p-8 lg:col-span-5"
+          className="about-trigger about-card relative border border-taupe/30 border-t-2 border-t-burgundy bg-obsidian/92 p-5 opacity-0 sm:bg-obsidian/75 sm:p-8 sm:backdrop-blur-md lg:col-span-5"
           style={{ transform: "translate3d(0, 22px, 0) rotateX(6deg)" }}
         >
           <span

@@ -70,10 +70,14 @@ export default function WorkSection() {
         fadeRef.current.style.pointerEvents = p2 > 0.5 ? "auto" : "none";
       }
       if (stageRef.current) {
-        const e = 1 - Math.pow(1 - p2, 2);
-        const radius = window.innerWidth < 640 ? 1200 : 820;
-        const deg = (1 - e) * 34;
-        stageRef.current.style.transform = `translate3d(0, 0, ${-radius}px) rotateX(${-deg}deg) translate3d(0, 0, ${radius}px)`;
+        if (p2 >= 1) {
+          stageRef.current.style.transform = "none";
+        } else {
+          const e = 1 - Math.pow(1 - p2, 2);
+          const radius = window.innerWidth < 640 ? 1200 : 820;
+          const deg = (1 - e) * 34;
+          stageRef.current.style.transform = `translate3d(0, 0, ${-radius}px) rotateX(${-deg}deg) translate3d(0, 0, ${radius}px)`;
+        }
       }
     };
 
@@ -82,17 +86,23 @@ export default function WorkSection() {
       return;
     }
 
-    const onScroll = () => {
+    let rafId = 0;
+    const updateScroll = () => {
+      rafId = 0;
       const rect = el.getBoundingClientRect();
       const maxScroll = Math.max(el.offsetHeight - window.innerHeight, 1);
       const progress = Math.min(Math.max(-rect.top / maxScroll, 0), 1);
       applyProgress(progress);
     };
+    const onScroll = () => {
+      if (!rafId) rafId = requestAnimationFrame(updateScroll);
+    };
 
-    onScroll();
+    updateScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll, { passive: true });
     return () => {
+      cancelAnimationFrame(rafId);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
@@ -161,7 +171,7 @@ export default function WorkSection() {
     >
       <div
         style={{ perspective: "1200px" }}
-        className="sticky top-0 flex h-dvh w-full items-center justify-center overflow-hidden px-5 sm:px-8"
+        className="sticky top-0 flex h-svh w-full items-center justify-center overflow-hidden px-5 sm:px-8"
       >
         {/* Subtle burgundy ambient depth glow */}
         <div

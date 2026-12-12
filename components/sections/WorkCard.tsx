@@ -224,7 +224,7 @@ export default function WorkCard({ list }: { list: RepoItem[] }) {
         {/* Single Big Card */}
         <div
           ref={cardRef}
-          className="relative flex min-h-[260px] w-full flex-col justify-end rounded-xl border border-taupe/45 border-t-2 border-t-burgundy bg-obsidian/85 p-5 pt-12 shadow-[0_32px_90px_rgba(0,0,0,0.9)] backdrop-blur-md sm:aspect-[16/9] sm:min-h-0 sm:p-10 sm:pt-10"
+          className="relative flex min-h-[260px] w-full flex-col justify-end rounded-xl border border-taupe/45 border-t-2 border-t-burgundy bg-obsidian/92 p-5 pt-12 shadow-[0_32px_90px_rgba(0,0,0,0.9)] sm:aspect-[16/9] sm:min-h-0 sm:bg-obsidian/85 sm:p-10 sm:pt-10 sm:backdrop-blur-md"
         >
           <div className="absolute top-4 right-5 flex items-center gap-1.5 font-mono text-sm tracking-[0.2em] text-alabaster/80 sm:text-base">
             <ReelSlot

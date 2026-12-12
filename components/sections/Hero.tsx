@@ -120,10 +120,14 @@ export default function Hero() {
       { threshold: 0.15 }
     );
 
+    let rafId = 0;
     const onScroll = () => {
-      if (!parallaxEl) return;
-      const y = Math.min(Math.max(window.scrollY, 0), root.offsetHeight) * 0.25;
-      parallaxEl.style.transform = `translate3d(0, ${y}px, 0) scale(1.12)`;
+      if (rafId || !parallaxEl) return;
+      rafId = requestAnimationFrame(() => {
+        rafId = 0;
+        const y = Math.min(Math.max(window.scrollY, 0), root.offsetHeight) * 0.25;
+        parallaxEl.style.transform = `translate3d(0, ${y}px, 0) scale(1.12)`;
+      });
     };
 
     observer.observe(root);
@@ -131,6 +135,7 @@ export default function Hero() {
     window.addEventListener("scroll", onScroll, { passive: true });
 
     return () => {
+      cancelAnimationFrame(rafId);
       observer.disconnect();
       window.removeEventListener("portfolio:enter", onEnter);
       window.removeEventListener("scroll", onScroll);
@@ -142,7 +147,7 @@ export default function Hero() {
     <section
       id="hero"
       ref={rootRef}
-      className="relative -mt-14 flex min-h-dvh w-full flex-col justify-between overflow-hidden p-5 text-alabaster select-none sm:-mt-16 sm:p-8"
+      className="relative -mt-14 flex min-h-svh w-full flex-col justify-between overflow-hidden p-5 text-alabaster select-none sm:-mt-16 sm:p-8"
     >
       {/* Original-color photo with light dim + lower scrim for text legibility */}
       <div
