@@ -90,6 +90,7 @@ export default function LoadingScreen() {
   }, [gone]);
 
   useEffect(() => {
+    let lastTimerText = "";
     const applyFrame = (val: number, time: number) => {
       const clamped = Math.min(Math.max(val, 0), 100);
       const onesOffset = clamped >= 100 ? 0 : clamped % 10;
@@ -116,7 +117,11 @@ export default function LoadingScreen() {
         barRef.current.style.transform = `scaleX(${clamped / 100})`;
       }
       if (timerRef.current) {
-        timerRef.current.textContent = `T+${time.toFixed(2).padStart(5, "0")}`;
+        const nextText = `T+${time.toFixed(2).padStart(5, "0")}`;
+        if (nextText !== lastTimerText) {
+          lastTimerText = nextText;
+          timerRef.current.textContent = nextText;
+        }
       }
     };
 

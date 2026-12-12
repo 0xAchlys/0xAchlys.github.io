@@ -121,11 +121,14 @@ export default function Hero() {
     );
 
     let rafId = 0;
+    let lastY = -1;
     const onScroll = () => {
       if (rafId || !parallaxEl) return;
       rafId = requestAnimationFrame(() => {
         rafId = 0;
         const y = Math.min(Math.max(window.scrollY, 0), root.offsetHeight) * 0.25;
+        if (y === lastY) return;
+        lastY = y;
         parallaxEl.style.transform = `translate3d(0, ${y}px, 0) scale(1.12)`;
       });
     };

@@ -87,11 +87,14 @@ export default function WorkSection() {
     }
 
     let rafId = 0;
+    let lastProgress = -1;
     const updateScroll = () => {
       rafId = 0;
       const rect = el.getBoundingClientRect();
       const maxScroll = Math.max(el.offsetHeight - window.innerHeight, 1);
       const progress = Math.min(Math.max(-rect.top / maxScroll, 0), 1);
+      if (progress === lastProgress) return;
+      lastProgress = progress;
       applyProgress(progress);
     };
     const onScroll = () => {
@@ -167,7 +170,7 @@ export default function WorkSection() {
   return (
     <section
       ref={sectionRef}
-      className="relative z-10 h-[215vh] w-full border-t border-umber/50 text-alabaster select-none"
+      className="relative z-10 h-[215svh] w-full border-t border-umber/50 text-alabaster select-none"
     >
       <div
         style={{ perspective: "1200px" }}

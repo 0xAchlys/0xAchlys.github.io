@@ -25,7 +25,7 @@ export function MaskedText({
           <span key={i} className={`inline-block ${spaceClass}`} />
         ) : (
           <span key={i} className={maskClass}>
-            <span className={`${charClass} inline-block will-change-transform`} style={charStyle}>
+            <span className={`${charClass} inline-block`} style={charStyle}>
               {ch === " " ? "\u00A0" : ch}
             </span>
           </span>

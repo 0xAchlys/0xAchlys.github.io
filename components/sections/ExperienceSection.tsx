@@ -14,6 +14,7 @@ export default function ExperienceSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const floatRef = useRef<HTMLDivElement>(null);
   const tiltRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
     const el = sectionRef.current;
@@ -114,12 +115,15 @@ export default function ExperienceSection() {
     });
 
     let rafId = 0;
+    let lastY = Number.NaN;
     const updateFloat = () => {
       rafId = 0;
       if (floatRef.current) {
         const rect = el.getBoundingClientRect();
         const centerOffset = rect.top + rect.height / 2 - window.innerHeight / 2;
         const y = Math.max(Math.min(centerOffset * 0.12, 42), -42);
+        if (y === lastY) return;
+        lastY = y;
         floatRef.current.style.transform = `translate3d(0, ${y}px, 0)`;
       }
     };
@@ -130,9 +134,26 @@ export default function ExperienceSection() {
     window.addEventListener("scroll", onScroll, { passive: true });
     updateFloat();
 
+    const video = videoRef.current;
+    const videoIo = video
+      ? new IntersectionObserver(
+          ([entry]) => {
+            if (!entry) return;
+            if (entry.isIntersecting) {
+              video.play().catch(() => {});
+            } else {
+              video.pause();
+            }
+          },
+          { threshold: 0.05 }
+        )
+      : null;
+    if (video && videoIo) videoIo.observe(video);
+
     return () => {
       cancelAnimationFrame(rafId);
       disconnect();
+      videoIo?.disconnect();
       window.removeEventListener("scroll", onScroll);
       tracker.stopAll(triggers);
     };
@@ -211,6 +232,7 @@ export default function ExperienceSection() {
               >
                 <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[2px] bg-obsidian">
                   <video
+                    ref={videoRef}
                     src="/assets/meme-clip.mp4"
                     autoPlay
                     loop

@@ -12,7 +12,7 @@ export default function Home() {
         {/* Shared subtle background grid */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-35"
+          className="pointer-events-none absolute inset-0 opacity-35 will-change-transform"
           style={{
             backgroundImage:
               "linear-gradient(to right, rgba(94,80,63,0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(73,17,28,0.25) 1px, transparent 1px)",
