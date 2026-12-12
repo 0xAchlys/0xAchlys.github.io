@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { animate, createTimeline, spring, stagger } from "animejs";
+import { createTimeline, spring, stagger } from "animejs";
+import { gpuAnimate } from "@/lib/scrollCycle";
 
 const DURATION_MS = 3000;
 const REEL_DIGITS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
@@ -201,12 +202,11 @@ export default function LoadingScreen() {
     if (!ready || !ctaRef.current) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const anim = animate(ctaRef.current, {
-      translateY: [8, 0],
-      opacity: [0, 1],
-      duration: 400,
-      ease: "out(3)",
-    });
+    const anim = gpuAnimate(
+      ctaRef.current,
+      { transform: ["translate3d(0, 8px, 0)", "translate3d(0, 0, 0)"], opacity: [0, 1] },
+      { duration: 400, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
+    );
 
     return () => {
       anim.pause();
@@ -218,57 +218,38 @@ export default function LoadingScreen() {
     exitingRef.current = true;
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (
-      reduced ||
-      !leftCurtainRef.current ||
-      !rightCurtainRef.current ||
-      !stageRef.current
-    ) {
+    const leftCurtain = leftCurtainRef.current;
+    const rightCurtain = rightCurtainRef.current;
+    if (reduced || !leftCurtain || !rightCurtain || !stageRef.current) {
       setGone(true);
       return;
     }
 
-    const tl = createTimeline({ onComplete: () => setGone(true) });
+    // 500ms sleep after click, swap to split-curtain snapshots, then GPU curtain split + page fade-in
+    window.setTimeout(() => {
+      const shell = document.getElementById("page-shell");
+      if (shell) shell.style.opacity = "0";
+      if (stageRef.current) stageRef.current.style.opacity = "0";
+      if (ctaWrapRef.current) ctaWrapRef.current.style.opacity = "0";
+      if (leftSnapRef.current) leftSnapRef.current.style.opacity = "1";
+      if (rightSnapRef.current) rightSnapRef.current.style.opacity = "1";
+      window.dispatchEvent(new Event("portfolio:enter"));
 
-    // 500ms sleep after click, swap to split-curtain snapshots, then slow-fast-slow split + page fade-in
-    tl.add(
-      {},
-      {
-        duration: 500,
-        onComplete: () => {
-          const shell = document.getElementById("page-shell");
-          if (shell) shell.style.opacity = "0";
-          if (stageRef.current) stageRef.current.style.opacity = "0";
-          if (ctaWrapRef.current) ctaWrapRef.current.style.opacity = "0";
-          if (leftSnapRef.current) leftSnapRef.current.style.opacity = "1";
-          if (rightSnapRef.current) rightSnapRef.current.style.opacity = "1";
-          window.dispatchEvent(new Event("portfolio:enter"));
-        },
-      }
-    )
-      .add(leftCurtainRef.current, {
-        translateX: ["0%", "-100%"],
-        duration: 1200,
-        ease: "inOut(3)",
-      })
-      .add(
-        rightCurtainRef.current,
-        {
-          translateX: ["0%", "100%"],
-          duration: 1200,
-          ease: "inOut(3)",
-        },
-        "-=1200"
-      )
-      .add(
-        "#page-shell",
-        {
-          opacity: [0, 1],
-          duration: 1200,
-          ease: "inOut(3)",
-        },
-        "-=1200"
+      const ease = "cubic-bezier(0.65, 0, 0.35, 1)";
+      gpuAnimate(
+        leftCurtain,
+        { transform: ["translate3d(0%, 0, 0)", "translate3d(-100%, 0, 0)"] },
+        { duration: 1200, easing: ease }
       );
+      gpuAnimate(
+        rightCurtain,
+        { transform: ["translate3d(0%, 0, 0)", "translate3d(100%, 0, 0)"] },
+        { duration: 1200, easing: ease, onComplete: () => setGone(true) }
+      );
+      if (shell) {
+        gpuAnimate(shell, { opacity: [0, 1] }, { duration: 1200, easing: ease });
+      }
+    }, 500);
   };
 
   useEffect(() => {

@@ -1,19 +1,88 @@
-import { animate, cubicBezier } from "animejs";
-
 export type ScrollZone = "above" | "in" | "below";
-type AnimInstance = ReturnType<typeof animate>;
 
-export const PORTFOLIO_EASE = () => cubicBezier(0.77, 0, 0.175, 1);
+export const PORTFOLIO_EASE_CSS = "cubic-bezier(0.77, 0, 0.175, 1)";
+export const SPRING_EASE_CSS = "cubic-bezier(0.34, 1.4, 0.64, 1)";
+export const HOVER_EASE_CSS = "cubic-bezier(0.22, 1, 0.36, 1)";
+
+export interface GpuAnimHandle {
+  pause(): void;
+}
+
+/**
+ * Runs transform/opacity/clip-path animations via native WAAPI so they
+ * execute on the browser GPU compositor thread at native display refresh rate.
+ */
+export function gpuAnimate(
+  targets: Iterable<HTMLElement> | HTMLElement | null | undefined,
+  keyframes: Keyframe[] | PropertyIndexedKeyframes,
+  {
+    duration,
+    delay = 0,
+    stagger = 0,
+    easing = PORTFOLIO_EASE_CSS,
+    onComplete,
+  }: {
+    duration: number;
+    delay?: number;
+    stagger?: number;
+    easing?: string;
+    onComplete?: () => void;
+  }
+): GpuAnimHandle {
+  const list = !targets
+    ? []
+    : targets instanceof HTMLElement
+      ? [targets]
+      : Array.from(targets);
+  if (!list.length) return { pause: () => {} };
+
+  const anims: Animation[] = [];
+  let stopped = false;
+
+  list.forEach((el, i) => {
+    const anim = el.animate(keyframes, {
+      duration,
+      delay: delay + i * stagger,
+      easing,
+      fill: "both",
+    });
+    anim.onfinish = () => {
+      if (stopped) return;
+      try {
+        anim.commitStyles();
+      } catch {
+        // Element detached or hidden
+      }
+      anim.cancel();
+      if (onComplete && i === list.length - 1) onComplete();
+    };
+    anims.push(anim);
+  });
+
+  return {
+    pause() {
+      stopped = true;
+      for (const anim of anims) {
+        try {
+          anim.commitStyles();
+        } catch {
+          // Element detached or idle
+        }
+        anim.cancel();
+      }
+    },
+  };
+}
 
 export function createAnimTracker() {
-  const map = new WeakMap<HTMLElement, AnimInstance[]>();
+  const map = new WeakMap<HTMLElement, GpuAnimHandle[]>();
 
   return {
     stop(node: HTMLElement) {
       map.get(node)?.forEach((a) => a.pause());
       map.delete(node);
     },
-    track(node: HTMLElement, anims: AnimInstance[]) {
+    track(node: HTMLElement, anims: GpuAnimHandle[]) {
       map.set(node, anims);
     },
     stopAll(nodes: HTMLElement[]) {

@@ -1,10 +1,9 @@
 "use client";
 
 import { type ReactNode, useEffect, useRef, useState } from "react";
-import { animate, stagger } from "animejs";
 import { MaskedText } from "@/components/ui/MaskedText";
 import { type RepoItem } from "@/lib/github";
-import { PORTFOLIO_EASE } from "@/lib/scrollCycle";
+import { gpuAnimate, type GpuAnimHandle } from "@/lib/scrollCycle";
 import { SITE } from "@/lib/site";
 
 function ReelSlot({
@@ -122,58 +121,63 @@ export default function WorkCard({ list }: { list: RepoItem[] }) {
       return;
     }
 
-    const bezier = PORTFOLIO_EASE();
-    const anims: ReturnType<typeof animate>[] = [];
+    const anims: GpuAnimHandle[] = [];
 
     if (outTitles?.length) {
       anims.push(
-        animate(outTitles, {
-          translateY: ["0%", `${-dir * 110}%`],
-          rotateX: [0, -dir * 38],
-          translateZ: [0, -24],
-          opacity: [1, 0],
-          delay: stagger(16),
-          duration: 580,
-          ease: bezier,
-        })
+        gpuAnimate(
+          outTitles,
+          {
+            transform: [
+              "translate3d(0, 0, 0) rotateX(0deg)",
+              `translate3d(0, ${-dir * 110}%, -24px) rotateX(${-dir * 38}deg)`,
+            ],
+            opacity: [1, 0],
+          },
+          { stagger: 16, duration: 580 }
+        )
       );
     }
 
     if (inTitles?.length) {
       anims.push(
-        animate(inTitles, {
-          translateY: [`${dir * 110}%`, "0%"],
-          rotateX: [dir * 38, 0],
-          translateZ: [-24, 0],
-          opacity: [0.15, 1],
-          delay: stagger(20),
-          duration: 750,
-          ease: bezier,
-        })
+        gpuAnimate(
+          inTitles,
+          {
+            transform: [
+              `translate3d(0, ${dir * 110}%, -24px) rotateX(${dir * 38}deg)`,
+              "translate3d(0, 0, 0) rotateX(0deg)",
+            ],
+            opacity: [0.15, 1],
+          },
+          { stagger: 20, duration: 750 }
+        )
       );
     }
 
     if (outReels?.length) {
       anims.push(
-        animate(outReels, {
-          translateY: ["0%", `${-dir * 105}%`],
-          opacity: [1, 0],
-          delay: stagger(50),
-          duration: 600,
-          ease: bezier,
-        })
+        gpuAnimate(
+          outReels,
+          {
+            transform: ["translate3d(0, 0, 0)", `translate3d(0, ${-dir * 105}%, 0)`],
+            opacity: [1, 0],
+          },
+          { stagger: 50, duration: 600 }
+        )
       );
     }
 
     if (inReels?.length) {
       anims.push(
-        animate(inReels, {
-          translateY: [`${dir * 105}%`, "0%"],
-          opacity: [0.2, 1],
-          delay: stagger(50),
-          duration: 680,
-          ease: bezier,
-        })
+        gpuAnimate(
+          inReels,
+          {
+            transform: [`translate3d(0, ${dir * 105}%, 0)`, "translate3d(0, 0, 0)"],
+            opacity: [0.2, 1],
+          },
+          { stagger: 50, duration: 680 }
+        )
       );
     }
 

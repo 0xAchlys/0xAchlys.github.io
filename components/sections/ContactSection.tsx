@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { animate, cubicBezier, stagger } from "animejs";
 import { BlogIcon, GitHubIcon, LinkedInIcon } from "@/components/ui/Icons";
 import { MaskedText } from "@/components/ui/MaskedText";
 import {
   createAnimTracker,
+  gpuAnimate,
+  type GpuAnimHandle,
+  HOVER_EASE_CSS,
   observeScrollCycle,
-  PORTFOLIO_EASE,
 } from "@/lib/scrollCycle";
 import { SITE } from "@/lib/site";
 
@@ -49,7 +50,6 @@ export default function ContactSection() {
 
     const triggers = Array.from(el.querySelectorAll<HTMLElement>(".contact-trigger"));
     const tracker = createAnimTracker();
-    const bezier = PORTFOLIO_EASE();
 
     const park = (node: HTMLElement, edge: -1 | 1) => {
       tracker.stop(node);
@@ -72,55 +72,62 @@ export default function ContactSection() {
       tracker.stop(node);
       const entering = phase === "in";
       const op: [number, number] = entering ? [0, 1] : [1, 0];
-      const group: ReturnType<typeof animate>[] = [];
+      const group: GpuAnimHandle[] = [];
 
       const lines = node.querySelectorAll<HTMLElement>(".contact-line");
       if (lines.length) {
         group.push(
-          animate(lines, {
-            clipPath: entering
-              ? ["inset(0 100% 0 0)", "inset(0 0% 0 0)"]
-              : ["inset(0 0% 0 0)", "inset(0 100% 0 0)"],
-            duration: entering ? 900 : 650,
-            ease: bezier,
-          })
+          gpuAnimate(
+            lines,
+            {
+              clipPath: entering
+                ? ["inset(0 100% 0 0)", "inset(0 0% 0 0)"]
+                : ["inset(0 0% 0 0)", "inset(0 100% 0 0)"],
+            },
+            { duration: entering ? 900 : 650 }
+          )
         );
       }
 
       const chars = node.querySelectorAll<HTMLElement>(".contact-char");
       if (chars.length) {
+        const off = `translate3d(0, ${edge * 110}%, 0)`;
         group.push(
-          animate(chars, {
-            translateY: entering ? [`${edge * 110}%`, "0%"] : ["0%", `${edge * 110}%`],
-            delay: stagger(entering ? 28 : 16),
-            duration: entering ? 950 : 650,
-            ease: bezier,
-          })
+          gpuAnimate(
+            chars,
+            { transform: entering ? [off, "translate3d(0, 0, 0)"] : ["translate3d(0, 0, 0)", off] },
+            { stagger: entering ? 28 : 16, duration: entering ? 950 : 650 }
+          )
         );
       }
 
       const fills = node.querySelectorAll<HTMLElement>(".contact-fill");
       if (fills.length) {
         group.push(
-          animate(fills, {
-            scaleX: entering ? [0, 1] : [1, 0],
-            delay: entering ? 350 : 0,
-            duration: entering ? 500 : 400,
-            ease: cubicBezier(0.22, 1, 0.36, 1),
-          })
+          gpuAnimate(
+            fills,
+            { transform: entering ? ["scaleX(0)", "scaleX(1)"] : ["scaleX(1)", "scaleX(0)"] },
+            {
+              delay: entering ? 350 : 0,
+              duration: entering ? 500 : 400,
+              easing: HOVER_EASE_CSS,
+            }
+          )
         );
       }
 
       const slots = node.querySelectorAll<HTMLElement>(".contact-slot");
       if (slots.length) {
+        const off = `translate3d(0, ${edge * 105}%, 0)`;
         group.push(
-          animate(slots, {
-            translateY: entering ? [`${edge * 105}%`, "0%"] : ["0%", `${edge * 105}%`],
-            opacity: op,
-            delay: stagger(entering ? 80 : 40),
-            duration: entering ? 850 : 600,
-            ease: bezier,
-          })
+          gpuAnimate(
+            slots,
+            {
+              transform: entering ? [off, "translate3d(0, 0, 0)"] : ["translate3d(0, 0, 0)", off],
+              opacity: op,
+            },
+            { stagger: entering ? 80 : 40, duration: entering ? 850 : 600 }
+          )
         );
       }
 

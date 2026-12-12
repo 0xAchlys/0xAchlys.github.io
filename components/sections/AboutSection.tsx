@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { animate, stagger } from "animejs";
 import {
   createAnimTracker,
+  gpuAnimate,
+  type GpuAnimHandle,
   observeScrollCycle,
-  PORTFOLIO_EASE,
 } from "@/lib/scrollCycle";
 import { SPEC_ROWS } from "@/lib/site";
 
@@ -18,7 +18,6 @@ export default function AboutSection() {
 
     const triggers = Array.from(el.querySelectorAll<HTMLElement>(".about-trigger"));
     const tracker = createAnimTracker();
-    const bezier = PORTFOLIO_EASE();
 
     const park = (node: HTMLElement, edge: -1 | 1) => {
       tracker.stop(node);
@@ -39,41 +38,51 @@ export default function AboutSection() {
       tracker.stop(node);
       const entering = phase === "in";
       const op: [number, number] = entering ? [0, 1] : [1, 0];
-      const group: ReturnType<typeof animate>[] = [];
+      const group: GpuAnimHandle[] = [];
 
       const lines = node.querySelectorAll<HTMLElement>(".about-line");
       if (lines.length) {
         group.push(
-          animate(lines, {
-            scaleX: entering ? [0, 1] : [1, 0],
-            duration: entering ? 900 : 650,
-            ease: bezier,
-          })
+          gpuAnimate(
+            lines,
+            { transform: entering ? ["scaleX(0)", "scaleX(1)"] : ["scaleX(1)", "scaleX(0)"] },
+            { duration: entering ? 900 : 650 }
+          )
         );
       }
 
       const slots = node.querySelectorAll<HTMLElement>(".about-slot");
       if (slots.length) {
+        const off = `translate3d(0, ${edge * 105}%, 0)`;
         group.push(
-          animate(slots, {
-            translateY: entering ? [`${edge * 105}%`, "0%"] : ["0%", `${edge * 105}%`],
-            opacity: op,
-            delay: stagger(entering ? 95 : 45, { start: entering ? 120 : 0 }),
-            duration: entering ? 950 : 650,
-            ease: bezier,
-          })
+          gpuAnimate(
+            slots,
+            {
+              transform: entering ? [off, "translate3d(0, 0, 0)"] : ["translate3d(0, 0, 0)", off],
+              opacity: op,
+            },
+            {
+              delay: entering ? 120 : 0,
+              stagger: entering ? 95 : 45,
+              duration: entering ? 950 : 650,
+            }
+          )
         );
       }
 
       if (node.classList.contains("about-card")) {
+        const off = `translate3d(0, ${edge * 24}px, 0) rotateX(${entering ? 6 : -6}deg)`;
         group.push(
-          animate(node, {
-            translateY: entering ? [edge * 24, 0] : [0, edge * 24],
-            rotateX: entering ? [6, 0] : [0, -6],
-            opacity: op,
-            duration: entering ? 1000 : 650,
-            ease: bezier,
-          })
+          gpuAnimate(
+            node,
+            {
+              transform: entering
+                ? [off, "translate3d(0, 0, 0) rotateX(0deg)"]
+                : ["translate3d(0, 0, 0) rotateX(0deg)", off],
+              opacity: op,
+            },
+            { duration: entering ? 1000 : 650 }
+          )
         );
       }
 

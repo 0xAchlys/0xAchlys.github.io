@@ -1,12 +1,14 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { animate, spring, stagger } from "animejs";
 import { MaskedText } from "@/components/ui/MaskedText";
 import {
   createAnimTracker,
+  gpuAnimate,
+  type GpuAnimHandle,
   observeScrollCycle,
-  PORTFOLIO_EASE,
+  PORTFOLIO_EASE_CSS,
+  SPRING_EASE_CSS,
 } from "@/lib/scrollCycle";
 import { EXPERIENCE_COPY, SITE } from "@/lib/site";
 
@@ -22,7 +24,6 @@ export default function ExperienceSection() {
 
     const triggers = Array.from(el.querySelectorAll<HTMLElement>(".exp-trigger"));
     const tracker = createAnimTracker();
-    const bezier = PORTFOLIO_EASE();
 
     const park = (node: HTMLElement, edge: -1 | 1) => {
       tracker.stop(node);
@@ -46,53 +47,62 @@ export default function ExperienceSection() {
       tracker.stop(node);
       const entering = phase === "in";
       const op: [number, number] = entering ? [0, 1] : [1, 0];
-      const group: ReturnType<typeof animate>[] = [];
+      const group: GpuAnimHandle[] = [];
 
       const chars = node.querySelectorAll<HTMLElement>(".exp-char");
       if (chars.length) {
+        const off = `translate3d(0, ${edge * 110}%, 0)`;
         group.push(
-          animate(chars, {
-            translateY: entering ? [`${edge * 110}%`, "0%"] : ["0%", `${edge * 110}%`],
-            delay: stagger(entering ? 28 : 16),
-            duration: entering ? 950 : 650,
-            ease: bezier,
-          })
+          gpuAnimate(
+            chars,
+            { transform: entering ? [off, "translate3d(0, 0, 0)"] : ["translate3d(0, 0, 0)", off] },
+            { stagger: entering ? 28 : 16, duration: entering ? 950 : 650 }
+          )
         );
       }
 
       const l2Chars = node.querySelectorAll<HTMLElement>(".exp-l2-char");
       if (l2Chars.length) {
+        const off = `translate3d(${edge * 110}%, 0, 0)`;
         group.push(
-          animate(l2Chars, {
-            translateX: entering ? [`${edge * 110}%`, "0%"] : ["0%", `${edge * 110}%`],
-            duration: entering ? 950 : 650,
-            ease: bezier,
-          })
+          gpuAnimate(
+            l2Chars,
+            { transform: entering ? [off, "translate3d(0, 0, 0)"] : ["translate3d(0, 0, 0)", off] },
+            { duration: entering ? 950 : 650 }
+          )
         );
       }
 
       const slots = node.querySelectorAll<HTMLElement>(".exp-slot");
       if (slots.length) {
+        const off = `translate3d(0, ${edge * 105}%, 0)`;
         group.push(
-          animate(slots, {
-            translateY: entering ? [`${edge * 105}%`, "0%"] : ["0%", `${edge * 105}%`],
-            opacity: op,
-            delay: stagger(entering ? 100 : 50),
-            duration: entering ? 950 : 650,
-            ease: bezier,
-          })
+          gpuAnimate(
+            slots,
+            {
+              transform: entering ? [off, "translate3d(0, 0, 0)"] : ["translate3d(0, 0, 0)", off],
+              opacity: op,
+            },
+            { stagger: entering ? 100 : 50, duration: entering ? 950 : 650 }
+          )
         );
       }
 
       if (node.classList.contains("exp-card")) {
+        const off = `translate3d(0, ${edge * 28}px, 0) rotate(-4deg)`;
+        const settled = "translate3d(0, 0, 0) rotate(-2deg)";
         group.push(
-          animate(node, {
-            translateY: entering ? [edge * 28, 0] : [0, edge * 28],
-            rotate: entering ? [-4, -2] : [-2, -4],
-            opacity: op,
-            ease: entering ? spring({ bounce: 0.25, duration: 850 }) : bezier,
-            ...(entering ? {} : { duration: 600 }),
-          })
+          gpuAnimate(
+            node,
+            {
+              transform: entering ? [off, settled] : [settled, off],
+              opacity: op,
+            },
+            {
+              duration: entering ? 850 : 600,
+              easing: entering ? SPRING_EASE_CSS : PORTFOLIO_EASE_CSS,
+            }
+          )
         );
       }
 

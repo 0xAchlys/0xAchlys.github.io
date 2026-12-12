@@ -1,10 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { animate, stagger } from "animejs";
 import { MaskedText } from "@/components/ui/MaskedText";
 import { FALLBACK_REPOS, fetchPublicRepos, type RepoItem } from "@/lib/github";
-import { PORTFOLIO_EASE } from "@/lib/scrollCycle";
+import { gpuAnimate, type GpuAnimHandle } from "@/lib/scrollCycle";
 import WorkCard from "./WorkCard";
 
 export default function WorkSection() {
@@ -41,12 +40,13 @@ export default function WorkSection() {
     if (!el) return;
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let isMobile = window.innerWidth < 640;
     const applyProgress = (progress: number) => {
       const p1 = Math.min(progress / 0.45, 1);
       const p2 = Math.min(Math.max((progress - 0.35) / 0.5, 0), 1);
 
       const shift = p1 * 34;
-      const scaleY = window.innerWidth < 640 ? 2.05 : 1.68;
+      const scaleY = isMobile ? 2.05 : 1.68;
       if (topHalfRef.current) {
         topHalfRef.current.style.transform = `translate3d(0, -${shift}px, 0) scale(1.08, ${scaleY})`;
       }
@@ -63,7 +63,7 @@ export default function WorkSection() {
       }
       if (headerRef.current) {
         headerRef.current.style.opacity = String(1 - p2 * 0.65);
-        headerRef.current.style.transform = `scale(${1 - p2 * 0.06})`;
+        headerRef.current.style.transform = `translate3d(0, 0, 0) scale(${1 - p2 * 0.06})`;
       }
       if (fadeRef.current) {
         fadeRef.current.style.opacity = String(Math.min(p2 * 2.5, 1));
@@ -74,7 +74,7 @@ export default function WorkSection() {
           stageRef.current.style.transform = "none";
         } else {
           const e = 1 - Math.pow(1 - p2, 2);
-          const radius = window.innerWidth < 640 ? 1200 : 820;
+          const radius = isMobile ? 1200 : 820;
           const deg = (1 - e) * 34;
           stageRef.current.style.transform = `translate3d(0, 0, ${-radius}px) rotateX(${-deg}deg) translate3d(0, 0, ${radius}px)`;
         }
@@ -88,10 +88,10 @@ export default function WorkSection() {
 
     let rafId = 0;
     let lastProgress = -1;
+    let maxScroll = Math.max(el.offsetHeight - window.innerHeight, 1);
     const updateScroll = () => {
       rafId = 0;
       const rect = el.getBoundingClientRect();
-      const maxScroll = Math.max(el.offsetHeight - window.innerHeight, 1);
       const progress = Math.min(Math.max(-rect.top / maxScroll, 0), 1);
       if (progress === lastProgress) return;
       lastProgress = progress;
@@ -100,14 +100,20 @@ export default function WorkSection() {
     const onScroll = () => {
       if (!rafId) rafId = requestAnimationFrame(updateScroll);
     };
+    const onResize = () => {
+      isMobile = window.innerWidth < 640;
+      maxScroll = Math.max(el.offsetHeight - window.innerHeight, 1);
+      lastProgress = -1;
+      onScroll();
+    };
 
     updateScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
+    window.addEventListener("resize", onResize, { passive: true });
     return () => {
       cancelAnimationFrame(rafId);
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("resize", onResize);
     };
   }, []);
 
@@ -128,8 +134,7 @@ export default function WorkSection() {
       return;
     }
 
-    const bezier = PORTFOLIO_EASE();
-    let anims: ReturnType<typeof animate>[] = [];
+    let anims: GpuAnimHandle[] = [];
 
     const io = new IntersectionObserver(
       ([entry]) => {
@@ -139,12 +144,11 @@ export default function WorkSection() {
           getPairs().forEach((chars) => {
             if (!chars?.length) return;
             anims.push(
-              animate(chars, {
-                translateY: ["110%", "0%"],
-                delay: stagger(28),
-                duration: 950,
-                ease: bezier,
-              })
+              gpuAnimate(
+                chars,
+                { transform: ["translate3d(0, 110%, 0)", "translate3d(0, 0, 0)"] },
+                { stagger: 28, duration: 950 }
+              )
             );
           });
         } else {

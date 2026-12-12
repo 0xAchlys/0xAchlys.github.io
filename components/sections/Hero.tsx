@@ -2,8 +2,8 @@
 
 import { useEffect, useRef } from "react";
 import Image from "next/image";
-import { createTimeline, cubicBezier, stagger } from "animejs";
 import { MaskedText } from "@/components/ui/MaskedText";
+import { gpuAnimate, type GpuAnimHandle } from "@/lib/scrollCycle";
 
 const LINE_1 = "CREATIVE DEVELOPER";
 const LINE_2 = "CYBERSECURITY ENTHUSIAST";
@@ -56,49 +56,39 @@ export default function Hero() {
       return;
     }
 
-    let tl: ReturnType<typeof createTimeline> | null = null;
-    const bezier = cubicBezier(0.77, 0, 0.175, 1);
+    let anims: GpuAnimHandle[] = [];
+    const stopEntrance = () => {
+      anims.forEach((a) => a.pause());
+      anims = [];
+    };
 
     const playEntrance = () => {
-      tl?.pause();
+      stopEntrance();
       resetHidden();
-      tl = createTimeline();
       if (bgEl) {
-        tl.add(bgEl, {
-          opacity: [0, 1],
-          scale: [1.06, 1],
-          duration: 1200,
-          ease: bezier,
-        });
-      }
-      tl.add(
-        metaEls,
-        {
-          opacity: [0, 1],
-          duration: 750,
-          ease: bezier,
-        },
-        bgEl ? "-=950" : 0
-      )
-        .add(
-          l1Chars,
-          {
-            translateY: ["110%", "0%"],
-            delay: stagger(32),
-            duration: 950,
-            ease: bezier,
-          },
-          "-=550"
-        )
-        .add(
-          l2Chars,
-          {
-            translateX: ["110%", "0%"],
-            duration: 950,
-            ease: bezier,
-          },
-          "-=650"
+        bgEl.style.opacity = "0";
+        bgEl.style.transform = "scale(1.06)";
+        anims.push(
+          gpuAnimate(
+            bgEl,
+            { transform: ["scale(1.06)", "scale(1)"], opacity: [0, 1] },
+            { duration: 1200 }
+          )
         );
+      }
+      anims.push(
+        gpuAnimate(metaEls, { opacity: [0, 1] }, { duration: 750, delay: bgEl ? 250 : 0 }),
+        gpuAnimate(
+          l1Chars,
+          { transform: ["translate3d(0, 110%, 0)", "translate3d(0, 0, 0)"] },
+          { duration: 950, delay: bgEl ? 450 : 200, stagger: 32 }
+        ),
+        gpuAnimate(
+          l2Chars,
+          { transform: ["translate3d(110%, 0, 0)", "translate3d(0, 0, 0)"] },
+          { duration: 950, delay: bgEl ? 750 : 500 }
+        )
+      );
     };
 
     const onEnter = () => {
@@ -113,20 +103,24 @@ export default function Hero() {
         if (entry.isIntersecting) {
           playEntrance();
         } else {
-          tl?.pause();
+          stopEntrance();
           resetHidden();
         }
       },
       { threshold: 0.15 }
     );
 
+    let heroHeight = root.offsetHeight;
+    const onResize = () => {
+      heroHeight = root.offsetHeight;
+    };
     let rafId = 0;
     let lastY = -1;
     const onScroll = () => {
       if (rafId || !parallaxEl) return;
       rafId = requestAnimationFrame(() => {
         rafId = 0;
-        const y = Math.min(Math.max(window.scrollY, 0), root.offsetHeight) * 0.25;
+        const y = Math.min(Math.max(window.scrollY, 0), heroHeight) * 0.25;
         if (y === lastY) return;
         lastY = y;
         parallaxEl.style.transform = `translate3d(0, ${y}px, 0) scale(1.12)`;
@@ -136,13 +130,15 @@ export default function Hero() {
     observer.observe(root);
     window.addEventListener("portfolio:enter", onEnter, { once: true });
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onResize, { passive: true });
 
     return () => {
       cancelAnimationFrame(rafId);
       observer.disconnect();
       window.removeEventListener("portfolio:enter", onEnter);
       window.removeEventListener("scroll", onScroll);
-      tl?.pause();
+      window.removeEventListener("resize", onResize);
+      stopEntrance();
     };
   }, []);
 
