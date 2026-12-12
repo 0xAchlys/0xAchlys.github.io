@@ -162,7 +162,7 @@ export default function ContactSection() {
   return (
     <footer
       ref={sectionRef}
-      className="relative z-10 flex min-h-[calc(100dvh-20px)] w-full flex-col justify-between border-t border-umber/50 px-5 pt-6 pb-8 text-alabaster select-none sm:min-h-[calc(100dvh-28px)] sm:px-8"
+      className="relative z-10 flex min-h-[calc(100svh-20px)] w-full flex-col justify-between border-t border-umber/50 px-5 pt-6 pb-8 text-alabaster select-none sm:min-h-[calc(100svh-28px)] sm:px-8"
     >
       {/* Subtle burgundy ambient depth glow */}
       <div

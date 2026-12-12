@@ -7,8 +7,8 @@ import WorkSection from "@/components/sections/WorkSection";
 
 export default function Home() {
   return (
-    <main className="min-h-dvh bg-taupe p-[10px] sm:p-[14px]">
-      <div className="relative flex min-h-[calc(100dvh-20px)] flex-1 flex-col overflow-clip rounded-lg bg-obsidian sm:min-h-[calc(100dvh-28px)] sm:rounded-xl">
+    <main className="min-h-svh bg-taupe p-[10px] sm:p-[14px]">
+      <div className="relative flex min-h-[calc(100svh-20px)] flex-1 flex-col overflow-clip rounded-lg bg-obsidian sm:min-h-[calc(100svh-28px)] sm:rounded-xl">
         {/* Shared subtle background grid */}
         <div
           aria-hidden="true"
