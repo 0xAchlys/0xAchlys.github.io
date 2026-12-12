@@ -11,7 +11,7 @@ export default function SmoothScroll() {
     }
     window.scrollTo(0, 0);
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce), (pointer: coarse)").matches) return;
 
     const lenis = new Lenis({
       lerp: 0.085,

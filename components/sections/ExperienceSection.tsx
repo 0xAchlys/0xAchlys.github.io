@@ -190,7 +190,7 @@ export default function ExperienceSection() {
       {/* Bottom split: floating 3D glass-bezel CRT card + right-aligned outlined lines */}
       <div className="relative z-10 mt-0 grid grid-cols-1 items-center gap-0 lg:mt-2 lg:grid-cols-12 lg:gap-10">
         <div className="relative z-20 -mt-4 -mb-5 flex justify-start pl-1 sm:justify-center sm:pl-0 lg:pointer-events-none lg:absolute lg:-top-16 lg:left-[38%] lg:z-40 lg:my-0 lg:-translate-x-1/2">
-          <div ref={floatRef} className="w-[56%] max-w-[220px] sm:w-full sm:max-w-[540px] lg:w-[37vw]">
+          <div ref={floatRef} className="w-[56%] max-w-[220px] will-change-transform sm:w-full sm:max-w-[540px] lg:w-[37vw]">
             <a
               href={SITE.githubUrl}
               target="_blank"
@@ -207,7 +207,7 @@ export default function ExperienceSection() {
             >
               <div
                 ref={tiltRef}
-                className="rounded-sm border border-taupe/60 bg-obsidian/92 p-1.5 shadow-[0_32px_80px_rgba(0,0,0,0.85)] transition-[transform,border-color] duration-200 ease-out group-hover:border-alabaster sm:bg-obsidian/70 sm:backdrop-blur-md"
+                className="rounded-sm border border-taupe/60 bg-obsidian/92 p-1.5 shadow-[0_12px_32px_rgba(0,0,0,0.75)] transition-[transform,border-color] duration-200 ease-out group-hover:border-alabaster sm:bg-obsidian/70 sm:shadow-[0_32px_80px_rgba(0,0,0,0.85)] sm:backdrop-blur-md"
               >
                 <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[2px] bg-obsidian">
                   <video

@@ -27,7 +27,7 @@ function DigitReel({
       className={`inline-block h-[1.05em] overflow-hidden px-[0.05em] leading-[1.05] ${alignRight ? "text-right" : "text-center"
         }`}
     >
-      <span ref={reelRef} className="flex flex-col">
+      <span ref={reelRef} className="flex flex-col will-change-transform">
         {REEL_DIGITS.map((d, i) => (
           <span key={i} className="block h-[1.05em] leading-[1.05]" style={strokeStyle}>
             {d}
@@ -113,7 +113,7 @@ export default function LoadingScreen() {
         fillRef.current.style.clipPath = `inset(${100 - clamped}% 0 0 0)`;
       }
       if (barRef.current) {
-        barRef.current.style.width = `${clamped}%`;
+        barRef.current.style.transform = `scaleX(${clamped / 100})`;
       }
       if (timerRef.current) {
         timerRef.current.textContent = `T+${time.toFixed(2).padStart(5, "0")}`;
@@ -295,7 +295,7 @@ export default function LoadingScreen() {
       <div
         ref={leftCurtainRef}
         aria-hidden="true"
-        className="pointer-events-none fixed inset-y-0 left-0 w-1/2 overflow-hidden bg-obsidian"
+        className="pointer-events-none fixed inset-y-0 left-0 w-1/2 overflow-hidden bg-obsidian will-change-transform"
       >
         <div
           ref={leftSnapRef}
@@ -308,7 +308,7 @@ export default function LoadingScreen() {
       <div
         ref={rightCurtainRef}
         aria-hidden="true"
-        className="pointer-events-none fixed inset-y-0 right-0 w-1/2 overflow-hidden bg-obsidian"
+        className="pointer-events-none fixed inset-y-0 right-0 w-1/2 overflow-hidden bg-obsidian will-change-transform"
       >
         <div
           ref={rightSnapRef}
@@ -321,7 +321,7 @@ export default function LoadingScreen() {
 
       <div className="relative z-10" />
 
-      <div ref={stageRef} className="relative z-10 mx-auto flex flex-col items-start">
+      <div ref={stageRef} className="relative z-10 mx-auto flex flex-col items-start will-change-transform">
         <span
           ref={timerRef}
           className="mb-6 font-mono text-xs tracking-widest text-taupe tabular-nums"
@@ -420,7 +420,7 @@ export default function LoadingScreen() {
           </button>
         ) : (
           <div aria-hidden="true" className="h-[2px] w-40 overflow-hidden bg-umber/50 sm:w-52">
-            <div ref={barRef} className="h-full bg-alabaster" style={{ width: "0%" }} />
+            <div ref={barRef} className="h-full w-full origin-left bg-alabaster will-change-transform" style={{ transform: "scaleX(0)" }} />
           </div>
         )}
       </div>

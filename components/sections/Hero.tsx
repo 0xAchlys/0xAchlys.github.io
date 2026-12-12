@@ -152,11 +152,11 @@ export default function Hero() {
       {/* Original-color photo with light dim + lower scrim for text legibility */}
       <div
         aria-hidden="true"
-        className="hero-bg pointer-events-none absolute inset-0 z-0 overflow-hidden opacity-0"
+        className="hero-bg pointer-events-none absolute inset-0 z-0 overflow-hidden opacity-0 will-change-[transform,opacity]"
         style={{ transform: "scale(1.06)" }}
       >
         <div
-          className="hero-parallax absolute inset-0"
+          className="hero-parallax absolute inset-0 will-change-transform"
           style={{ transform: "translate3d(0, 0, 0) scale(1.12)" }}
         >
           <Image
