@@ -183,8 +183,7 @@ export default function ExperienceSection() {
   return (
     <section
       ref={sectionRef}
-      style={{ perspective: "1200px" }}
-      className="relative z-10 w-full border-t border-umber/50 px-5 py-16 text-alabaster select-none sm:px-8 sm:py-24"
+      className="relative z-10 w-full border-t border-umber/50 px-5 py-16 text-alabaster select-none sm:px-8 sm:py-24 lg:[perspective:1200px]"
     >
       {/* Subtle burgundy ambient depth glow */}
       <div

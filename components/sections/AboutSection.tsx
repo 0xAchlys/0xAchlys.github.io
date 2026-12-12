@@ -107,8 +107,7 @@ export default function AboutSection() {
   return (
     <section
       ref={sectionRef}
-      style={{ perspective: "1000px" }}
-      className="relative z-10 w-full border-t border-umber/50 px-5 py-14 text-alabaster sm:px-8 sm:py-28"
+      className="relative z-10 w-full border-t border-umber/50 px-5 py-14 text-alabaster sm:px-8 sm:py-28 lg:[perspective:1000px]"
     >
       <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
         {/* Left: Display header + hairline spec table */}
