@@ -169,8 +169,9 @@ export default function Hero() {
             priority
             sizes="100vw"
             quality={80}
-            className="object-cover object-[50%_10%] brightness-[0.50]"
+            className="object-cover object-[50%_10%]"
           />
+          <div className="absolute inset-0 bg-obsidian/50" />
         </div>
         <div className="absolute inset-x-0 bottom-0 h-[62%] bg-gradient-to-t from-obsidian via-obsidian/70 to-transparent sm:h-[56%]" />
       </div>

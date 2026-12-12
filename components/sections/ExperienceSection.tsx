@@ -118,14 +118,20 @@ export default function ExperienceSection() {
     let lastY = Number.NaN;
     const updateFloat = () => {
       rafId = 0;
-      if (floatRef.current) {
-        const rect = el.getBoundingClientRect();
-        const centerOffset = rect.top + rect.height / 2 - window.innerHeight / 2;
-        const y = Math.max(Math.min(centerOffset * 0.12, 42), -42);
-        if (y === lastY) return;
-        lastY = y;
-        floatRef.current.style.transform = `translate3d(0, ${y}px, 0)`;
+      if (!floatRef.current) return;
+      if (window.innerWidth < 640) {
+        if (lastY !== 0) {
+          lastY = 0;
+          floatRef.current.style.transform = "";
+        }
+        return;
       }
+      const rect = el.getBoundingClientRect();
+      const centerOffset = rect.top + rect.height / 2 - window.innerHeight / 2;
+      const y = Math.max(Math.min(centerOffset * 0.12, 42), -42);
+      if (y === lastY) return;
+      lastY = y;
+      floatRef.current.style.transform = `translate3d(0, ${y}px, 0)`;
     };
     const onScroll = () => {
       if (!rafId) rafId = requestAnimationFrame(updateFloat);
@@ -223,12 +229,11 @@ export default function ExperienceSection() {
               className="exp-trigger exp-card group pointer-events-auto relative block w-full opacity-0"
               style={{
                 transform: "translate3d(0, 28px, 0) rotate(-4deg)",
-                perspective: "900px",
               }}
             >
               <div
                 ref={tiltRef}
-                className="rounded-sm border border-taupe/60 bg-obsidian/92 p-1.5 shadow-[0_12px_32px_rgba(0,0,0,0.75)] transition-[transform,border-color] duration-200 ease-out group-hover:border-alabaster sm:bg-obsidian/70 sm:shadow-[0_32px_80px_rgba(0,0,0,0.85)] sm:backdrop-blur-md"
+                className="rounded-sm border border-taupe/60 bg-obsidian/92 p-1.5 shadow-[0_12px_32px_rgba(0,0,0,0.75)] group-hover:border-alabaster sm:bg-obsidian/70 sm:shadow-[0_32px_80px_rgba(0,0,0,0.85)] sm:backdrop-blur-md sm:transition-[transform,border-color] sm:duration-200 sm:ease-out"
               >
                 <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[2px] bg-obsidian">
                   <video

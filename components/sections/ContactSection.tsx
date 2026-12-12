@@ -21,19 +21,21 @@ const ELSEWHERE = [
 
 export default function ContactSection() {
   const sectionRef = useRef<HTMLElement>(null);
-  const [time, setTime] = useState("--:--:-- IST");
+  const clockRef = useRef<HTMLSpanElement>(null);
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
+    const fmt = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Asia/Kolkata",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: false,
+    });
     const updateClock = () => {
-      const formatted = new Intl.DateTimeFormat("en-GB", {
-        timeZone: "Asia/Kolkata",
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-        hour12: false,
-      }).format(new Date());
-      setTime(`${formatted} IST`);
+      if (clockRef.current) {
+        clockRef.current.textContent = `INDIA / ${fmt.format(new Date())} IST`;
+      }
     };
 
     updateClock();
@@ -175,7 +177,7 @@ export default function ContactSection() {
           <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-burgundy ring-1 ring-taupe/60" />
           AVAILABLE FOR WORK
         </span>
-        <span>INDIA / {time}</span>
+        <span ref={clockRef}>INDIA / --:--:-- IST</span>
         <span className="hidden sm:inline">{SITE.handle.toUpperCase()}</span>
       </div>
 
