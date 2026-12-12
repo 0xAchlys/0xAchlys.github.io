@@ -1,7 +1,7 @@
 export const SITE = {
   handle: "0xAchlys",
   brand: "r41n",
-  email: "0xraiven@proton.me",
+  email: "oxachlys@protonmail.com",
   githubUrl: "https://github.com/0xAchlys",
   linkedinUrl: "https://linkedin.com/in/0xAchlys",
   blogUrl: "https://0xAchlys.github.io/Arcana",
